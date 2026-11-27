@@ -17,7 +17,7 @@ All sizes in inches, measured from the floor.
 
 **Left side: makeup section**
 - Top shelf: 13″
-- Mirror: 14 × 24″, with three 4 × 19″ bottle shelves on each side
+- Mirror: 14 × 24″, with two 4 × 19″ bottle shelves on each side (at 49″ and 57″)
 - Full-depth pull-out tray (22 × 19″) on full-extension runners, just below the mirror
 - Lockable locker with its own door, 13″ tall
 
