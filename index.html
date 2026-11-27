@@ -36,7 +36,9 @@ li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bott
 li span:last-child{white-space:nowrap;font-weight:600}
 .note{font-size:13px;color:var(--muted);margin:12px 0 0}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.views{margin-left:0}}
-@media(max-width:600px){.fig{height:62vh;min-height:360px}button{flex:1 1 auto}}
+@media(max-width:600px){.band{padding:16px 12px}.sub{font-size:14px;margin-bottom:12px}.fig{height:min(64vh,540px);min-height:340px;border-radius:10px}
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.views{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+button{font-size:14px;padding:0 6px}.lbl{font-size:11px;padding:2px 6px}aside{padding:14px 16px}li{font-size:14px}}
 </style>
 </head>
 <body>
@@ -45,7 +47,7 @@ li span:last-child{white-space:nowrap;font-weight:600}
 <p class="sub">48″ wide × 78″ tall × 22″ deep, plain doors with square steel handles. Drag to turn, pinch or scroll to zoom.</p>
 <div class="wrap">
 <div>
-<div class="fig" id="fig"><div class="hint">Drag to rotate · scroll to zoom</div></div>
+<div class="fig" id="fig"><div class="hint" id="hint">Drag to rotate · scroll to zoom</div></div>
 <div class="ctrl">
 <button id="bDoors" aria-pressed="false">Open doors</button>
 <button id="bDrawers" aria-pressed="false">Open drawers</button>
@@ -346,8 +348,10 @@ const labels=[
 ].map(([t,x,y,z,w])=>{const d=document.createElement('div');d.className='lbl';d.textContent=t;fig.appendChild(d);return{d,p:new THREE.Vector3(x,y,z),w};});
 
 const state={doors:0,drawers:0,tray:0,locker:0},target={doors:0,drawers:0,tray:0,locker:0};
-let showLabels=true;
+let showLabels=fig.clientWidth>=480;
 const btn=id=>document.getElementById(id);
+btn('bLabels').setAttribute('aria-pressed',String(showLabels));
+if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textContent='Drag to rotate · pinch to zoom';
 function setBtn(){btn('bDoors').setAttribute('aria-pressed',target.doors?'true':'false');btn('bDoors').textContent=target.doors?'Close doors':'Open doors';
   btn('bDrawers').setAttribute('aria-pressed',target.drawers?'true':'false');btn('bDrawers').textContent=target.drawers?'Close drawers':'Open drawers';
   btn('bTray').setAttribute('aria-pressed',target.tray?'true':'false');btn('bTray').textContent=target.tray?'Close tray':'Open tray';
@@ -371,7 +375,7 @@ camera.position.set(...views.angle);
  scene.environment=pm.fromScene(env,0.04).texture;}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-  const dist=w<520?1.35:1;camera.zoom=1/dist;camera.updateProjectionMatrix();}
+  const a=w/h;camera.zoom=a<1.1?Math.max(0.5,a*0.9):1;camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(fig);resize();
 
 const v=new THREE.Vector3();
