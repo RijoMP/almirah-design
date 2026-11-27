@@ -363,11 +363,11 @@ btn('bTray').onclick=()=>{target.tray=target.tray?0:1;if(target.tray)target.door
 btn('bFan').onclick=()=>{fanOn=!fanOn;btn('bFan').setAttribute('aria-pressed',String(fanOn));btn('bFan').textContent=fanOn?'Fan on':'Fan off';};
 btn('bLabels').onclick=()=>{showLabels=!showLabels;btn('bLabels').setAttribute('aria-pressed',String(showLabels));};
 
-const views={front:[0,42,190],angle:[95,70,165],inside:[-30,55,110],room:[60,110,240]};
+const views={front:[0,42,190],angle:[-85,72,165],inside:[-30,55,110],room:[60,110,240]};
 let camGoal=null;
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{camGoal=new THREE.Vector3(...views[b.dataset.v]);
   if(b.dataset.v==='inside'&&!target.doors){target.doors=1;setBtn();}});
-camera.position.set(...views.angle);
+camera.position.set(...(fig.clientWidth<fig.clientHeight*1.1?[-20,50,175]:views.angle));
 
 // soft room reflections so the polish shines
 {const pm=new THREE.PMREMGenerator(renderer);const env=new THREE.Scene();env.background=new THREE.Color(0xf3ede4);
@@ -375,7 +375,7 @@ camera.position.set(...views.angle);
  scene.environment=pm.fromScene(env,0.04).texture;}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-  const a=w/h;camera.zoom=a<1.1?Math.max(0.5,a*0.9):1;camera.updateProjectionMatrix();}
+  const a=w/h;camera.zoom=a<1.1?Math.max(0.6,a*1.25):1;camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(fig);resize();
 
 const v=new THREE.Vector3();
